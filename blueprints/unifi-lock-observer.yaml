@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 blueprint:
-  name: G6 Door Lab • Observe a lock after an Access grant
+  name: UniFi Door Lab • Observe a lock after an Access grant
   description: >-
     Report the selected lock's state after a UniFi Access grant. This automation
     only posts a local notification. It never sends a lock command.
@@ -37,8 +37,8 @@ actions:
     continue_on_timeout: true
   - action: persistent_notification.create
     data:
-      notification_id: "g6_observer_{{ observed | replace('.', '_') }}"
-      title: "G6 Door Lab • {{ observed }}"
+      notification_id: "unifi_door_lab_{{ observed | replace('.', '_') }}"
+      title: "UniFi Door Lab • {{ observed }}"
       message: >-
         {% if initial == 'unlocked' %}
           Lock already reported unlocked at the first check.

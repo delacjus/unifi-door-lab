@@ -1,10 +1,11 @@
-# G6 Door Lab
+# UniFi Door Lab
 
-How often does a smart lock report **unlocked** after UniFi Access grants entry?
-G6 Door Lab lets you rehearse that question offline, then observe one door in
-Home Assistant if you already have UniFi Access set up.
+Does the right smart lock report **unlocked** after UniFi Access grants entry?
+UniFi Door Lab lets you rehearse that question offline, then observe one door in
+Home Assistant if you already have UniFi Access set up. The replay tool
+accepts any reader model label. G6 Entry and G6 Pro Entry are the first examples.
 
-**v0.1.0 · experimental** — The simulator runs locally with no dependencies.
+**v0.2.0 · experimental** — The simulator runs locally with no dependencies.
 The optional Home Assistant blueprint only posts a notification. Neither tool
 issues lock commands, creates a door in Access, or replaces a physical hub.
 
@@ -13,8 +14,8 @@ issues lock commands, creates a door in Access, or replaces a physical hub.
 Use Python 3.11 or newer. No account, hardware, or configuration is needed.
 
 ```sh
-git clone https://github.com/delacjus/g6-door-lab.git
-cd g6-door-lab
+git clone https://github.com/delacjus/unifi-door-lab.git
+cd unifi-door-lab
 python3 doorlab.py examples/two-doors.json
 ```
 
@@ -46,7 +47,10 @@ timeline, not a raw Home Assistant export. Keep real event histories, names,
 credentials, and device identifiers out of the repository.
 
 - Each door has a unique key and a pair of distinct Access and lock entities.
-  The reader names are labels for scenarios. They do not verify hardware.
+  Use a printable model label of 1–80 characters without leading or trailing
+  spaces for `reader`. Try changing both labels to `G3 Reader Flex`. The
+  entity mapping still keeps the two doors separate. A model label alone
+  provides no evidence that its hardware works with this project.
 - `at` is a whole number of seconds from the start. Events at the same second
   run in file order. Optional `age` is the delay in seconds before receipt.
 - For an Access event, give `state` a unique string such as a synthetic event
@@ -66,17 +70,21 @@ These timing rules are lab defaults, not vendor guarantees.
 
 ## Observe one real door in Home Assistant
 
-This optional [automation blueprint](blueprints/g6-lock-observer.yaml) needs
+This optional [automation blueprint](blueprints/unifi-lock-observer.yaml) needs
 an existing [UniFi Access event entity](https://www.home-assistant.io/integrations/unifi_access/)
 and a working Home Assistant lock entity. It uses the `event.received` trigger.
-A SwitchBot lock exposed as a `lock.*` entity is a candidate. Neither G6 model
-nor a SwitchBot lock has been tested with this blueprint on physical hardware.
+A SwitchBot lock exposed as a `lock.*` entity is a candidate. No reader or
+lock model has been verified on physical hardware with this blueprint.
+
+**Upgrading from G6 Door Lab v0.1.0?** The blueprint filename changed. If
+you import the new blueprint, disable the previous automation before enabling
+the new one to avoid duplicate notifications. Existing scenario files still work.
 
 1. In Home Assistant, open **Settings → Automations & scenes → Blueprints →
    Import blueprint**. Paste this URL and review the file before importing.
 
    ```text
-   https://github.com/delacjus/g6-door-lab/blob/v0.1.0/blueprints/g6-lock-observer.yaml
+   https://github.com/delacjus/unifi-door-lab/blob/v0.2.0/blueprints/unifi-lock-observer.yaml
    ```
 
 2. Create an automation from the blueprint. Select one door's **Access**

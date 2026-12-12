@@ -13,7 +13,7 @@ class BlueprintLoader(yaml.SafeLoader):
 
 INPUTS = {"observed_lock": "lock.front", "access_event": "event.front_access"}
 BlueprintLoader.add_constructor("!input", lambda loader, node: INPUTS[node.value])
-source = Path(__file__).resolve().parents[1] / "blueprints" / "g6-lock-observer.yaml"
+source = Path(__file__).resolve().parents[1] / "blueprints" / "unifi-lock-observer.yaml"
 config = yaml.load(source.read_text(encoding="utf-8"), Loader=BlueprintLoader)
 
 
@@ -53,7 +53,7 @@ class ObserverTests(unittest.TestCase):
                 rendered = {key: env.from_string(template).render(**context)
                             for key, template in report["data"].items()}
                 self.assertIn(phrase, rendered["message"])
-                self.assertEqual(rendered["notification_id"], "g6_observer_lock_front")
+                self.assertEqual(rendered["notification_id"], "unifi_door_lab_lock_front")
 
 
 if __name__ == "__main__":

@@ -90,9 +90,22 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             replay(lock(3), grant(2))
 
+    def test_reader_labels_do_not_change_door_matching(self):
+        for model in ["G3 Reader Flex", "Intercom", "Lab reader #2", "A" * 80]:
+            doors = {key: {**door, "reader": model} for key, door in DOORS.items()}
+            rows = doorlab.replay({"doors": doors, "events": [grant(0), lock(1, "side")]})
+            self.assertEqual([r["outcome"] for r in rows], ["granted", "unlocked", "timeout"])
+            self.assertTrue(all(r["reader"] == model for r in rows))
+
+    def test_invalid_labels(self):
+        for label in [None, 7, [], " ", " left", "right ", "a\nb", "\x1b[31m", "A" * 81]:
+            with self.subTest(label=label), self.assertRaises(ValueError):
+                doorlab.replay({"doors": {"front": {**DOORS["front"], "reader": label}},
+                                "events": []})
+
     def test_invalid_mapping(self):
         for change in ({"lock": "lock.side"}, {"access": "event.side"},
-                       {"reader": "other"}, {"lock": "sensor.front"}):
+                       {"reader": ""}, {"lock": "sensor.front"}):
             doors = {**DOORS, "front": {**DOORS["front"], **change}}
             with self.subTest(change=change), self.assertRaises(ValueError):
                 doorlab.replay({"doors": doors, "events": []})

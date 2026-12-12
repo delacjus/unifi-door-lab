@@ -7,7 +7,6 @@ import re
 from pathlib import Path
 
 WINDOW = 5
-READERS = ("G6 Entry", "G6 Pro Entry")
 LOCK_STATES = ("locked", "unlocked", "jammed", "unknown", "unavailable")
 
 
@@ -33,7 +32,10 @@ def map_entities(doors):
         check(re.fullmatch(r"[a-z0-9_-]+", name), "invalid door name")
         check(isinstance(config, dict) and set(config) == {"reader", "access", "lock"},
               "each door needs reader, access and lock")
-        check(config["reader"] in READERS, "unsupported reader")
+        label = config["reader"]
+        check(isinstance(label, str) and 1 <= len(label) <= 80
+              and label.isprintable() and label == label.strip(),
+              "reader must be a printable label of 1 to 80 characters")
         for field, domain in (("access", "event"), ("lock", "lock")):
             key = config[field]
             check(isinstance(key, str) and re.fullmatch(domain + r"\.[a-z0-9_]+", key),
