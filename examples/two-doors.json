@@ -1,0 +1,16 @@
+{
+  "doors": {
+    "front": {"reader": "G6 Entry", "access": "event.front_access", "lock": "lock.front"},
+    "side": {"reader": "G6 Pro Entry", "access": "event.side_access", "lock": "lock.side"}
+  },
+  "events": [
+    {"at": 0, "entity_id": "event.front_access", "state": "a", "attributes": {"event_type": "access_granted"}},
+    {"at": 1, "entity_id": "lock.side", "state": "unlocked"},
+    {"at": 2, "entity_id": "lock.front", "state": "unlocked"},
+    {"at": 3, "entity_id": "event.front_access", "state": "a", "attributes": {"event_type": "access_granted"}},
+    {"at": 4, "entity_id": "lock.side", "state": "locked"},
+    {"at": 5, "entity_id": "event.side_access", "state": "b", "attributes": {"event_type": "access_denied"}},
+    {"at": 6, "entity_id": "event.side_access", "state": "c", "attributes": {"event_type": "access_granted"}},
+    {"at": 7, "entity_id": "event.front_access", "state": "d", "age": 20, "attributes": {"event_type": "access_granted"}}
+  ]
+}
